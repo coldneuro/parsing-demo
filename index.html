@@ -8,141 +8,226 @@
   html,body{width:1600px;height:1000px;overflow:hidden;font-family:'Manrope',sans-serif;}
   .stage{position:relative;width:1600px;height:1000px;color:#16202B;
     background:radial-gradient(70% 60% at 85% 6%, #E7F3EC 0%, transparent 55%),
-               linear-gradient(165deg,#F5F8FB 0%,#EaeFf4 100%);
+               linear-gradient(165deg,#F5F8FB 0%,#EAEFF4 100%);
     padding:54px 60px;display:flex;flex-direction:column;}
   .mono{font-family:'JetBrains Mono',monospace;}
-
-  /* header */
   .top{display:flex;align-items:flex-start;justify-content:space-between;}
   .eyebrow{font-size:16px;letter-spacing:4px;text-transform:uppercase;color:#1E8E5A;font-weight:800;}
   h1{font-size:50px;font-weight:800;letter-spacing:-1px;margin:10px 0 8px;line-height:1.05;}
   h1 span{color:#1E8E5A;}
-  .sub{font-size:21px;color:#5A6675;max-width:880px;}
+  .sub{font-size:21px;color:#5A6675;max-width:900px;}
   .brand{display:flex;align-items:center;gap:13px;font-weight:800;font-size:25px;white-space:nowrap;}
   .brand .lg{width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,#27B069,#178A52);display:flex;align-items:center;justify-content:center;font-size:25px;}
 
-  /* flow */
-  .flow{flex:1;display:flex;align-items:center;gap:26px;margin-top:38px;}
+  .flow{flex:1;display:flex;align-items:center;gap:26px;margin-top:34px;min-height:0;}
   .card{background:#fff;border:1px solid #E3E8EE;border-radius:20px;box-shadow:0 30px 60px -38px rgba(30,50,80,.35);overflow:hidden;display:flex;flex-direction:column;}
   .card .ch{padding:16px 20px;border-bottom:1px solid #EDF1F5;display:flex;align-items:center;gap:11px;font-weight:700;font-size:16px;}
   .card .ch .tag{margin-left:auto;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;}
 
-  /* source */
   .source{width:430px;height:100%;}
   .source .ch{background:#FBFCFD;color:#2A3744;}
   .source .ch .dot{width:11px;height:11px;border-radius:50%;background:#27B069;}
   .source .ch .tag{background:#EEF2F6;color:#64748B;}
   .srows{padding:10px 12px;overflow:hidden;flex:1;}
-  .srow{display:flex;align-items:center;gap:13px;padding:11px 10px;border-radius:11px;}
+  .srow{display:flex;align-items:center;gap:13px;padding:10px;border-radius:11px;}
   .srow:nth-child(odd){background:#F7F9FB;}
   .srow .th{width:46px;height:46px;border-radius:9px;flex:0 0 46px;}
   .srow .nm{flex:1;font-size:14.5px;color:#33424F;line-height:1.25;}
-  .srow .pr{font-size:14px;font-weight:700;color:#16202B;}
-  .srow .th.a{background:linear-gradient(135deg,#FFD58A,#E89B3C);}
-  .srow .th.b{background:linear-gradient(135deg,#9FD8FF,#3E8FD0);}
-  .srow .th.c{background:linear-gradient(135deg,#C5C9CE,#7C8896);}
-  .srow .th.d{background:linear-gradient(135deg,#FFB0A6,#D9685A);}
-  .srow .th.e{background:linear-gradient(135deg,#B6E7C6,#4FAE75);}
-  .srow .th.f{background:linear-gradient(135deg,#C8B6F0,#7C5BC4);}
+  .srow .pr{font-size:14px;font-weight:700;color:#16202B;white-space:nowrap;}
+  .th.a{background:linear-gradient(135deg,#FFD58A,#E89B3C);}
+  .th.b{background:linear-gradient(135deg,#9FD8FF,#3E8FD0);}
+  .th.c{background:linear-gradient(135deg,#C5C9CE,#7C8896);}
+  .th.d{background:linear-gradient(135deg,#FFB0A6,#D9685A);}
+  .th.e{background:linear-gradient(135deg,#B6E7C6,#4FAE75);}
+  .th.f{background:linear-gradient(135deg,#C8B6F0,#7C5BC4);}
 
-  /* arrow */
   .arrow{display:flex;flex-direction:column;align-items:center;gap:12px;flex:0 0 132px;}
   .arrow .pill{background:#16202B;color:#fff;font-weight:700;font-size:15px;padding:11px 17px;border-radius:999px;display:flex;align-items:center;gap:9px;white-space:nowrap;box-shadow:0 14px 26px -12px rgba(20,30,45,.6);}
   .arrow .line{font-size:46px;color:#1E8E5A;line-height:1;}
   .arrow small{font-size:13px;color:#7C8896;font-weight:600;}
 
-  /* result table */
   .result{flex:1;height:100%;}
   .result .ch{background:#EAF6EE;color:#13703F;}
   .result .ch .xls{width:24px;height:24px;border-radius:6px;background:#1E8E5A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;}
   .result .ch .tag{background:#fff;color:#1E8E5A;border:1px solid #C7E6D3;}
+  .tablewrap{flex:1;overflow:hidden;}
   table{width:100%;border-collapse:collapse;font-size:14.5px;}
-  thead th{background:#F4F7FA;color:#56646F;font-weight:700;text-align:left;padding:13px 14px;border-bottom:1.5px solid #DDE4EB;font-size:13px;text-transform:uppercase;letter-spacing:.4px;}
+  thead th{background:#F4F7FA;color:#56646F;font-weight:700;text-align:left;padding:13px 14px;border-bottom:1.5px solid #DDE4EB;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;}
+  thead th.r{text-align:right;} thead th.c{text-align:center;}
   thead th.num,tbody td.num{width:42px;text-align:center;color:#9AA6B2;background:#FAFBFC;font-weight:600;}
-  tbody td{padding:12px 14px;border-bottom:1px solid #EDF1F5;color:#28323C;}
+  tbody td{padding:11px 14px;border-bottom:1px solid #EDF1F5;color:#28323C;}
   tbody tr:nth-child(even) td{background:#FBFCFD;}
-  td.price{font-family:'JetBrains Mono',monospace;font-weight:600;color:#16202B;text-align:right;}
-  td.art{font-family:'JetBrains Mono',monospace;color:#6B7884;font-size:13px;}
-  .av{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;}
+  td.price{font-family:'JetBrains Mono',monospace;font-weight:600;color:#16202B;text-align:right;white-space:nowrap;}
+  td.mono{font-family:'JetBrains Mono',monospace;color:#6B7884;font-size:13px;}
+  td.center{text-align:center;}
+  td.right{text-align:right;white-space:nowrap;}
+  .av{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;white-space:nowrap;}
   .av .d{width:8px;height:8px;border-radius:50%;}
   .av.ok{color:#1E8E5A;} .av.ok .d{background:#27B069;}
   .av.few{color:#C77B16;} .av.few .d{background:#E8A53C;}
   .av.ord{color:#7C8896;} .av.ord .d{background:#AEB8C2;}
-  .rt{font-weight:700;color:#16202B;} .rt span{color:#E8A53C;}
+  .rt{font-weight:700;color:#16202B;white-space:nowrap;} .rt span{color:#E8A53C;}
 
-  /* stats */
-  .stats{display:flex;gap:16px;margin-top:30px;}
-  .stat{background:#fff;border:1px solid #E3E8EE;border-radius:14px;padding:16px 22px;display:flex;align-items:center;gap:14px;}
-  .stat .v{font-size:26px;font-weight:800;}
+  .stats{display:flex;gap:16px;margin-top:28px;}
+  .stat{background:#fff;border:1px solid #E3E8EE;border-radius:14px;padding:15px 22px;display:flex;align-items:center;gap:14px;}
+  .stat .v{font-size:25px;font-weight:800;}
   .stat .v.g{color:#1E8E5A;}
   .stat .l{font-size:14px;color:#64748B;}
   .stat .ico{font-size:24px;}
 </style>
 </head>
 <body>
-<div class="stage">
-  <div class="top">
-    <div>
-      <div class="eyebrow">Парсинг данных</div>
-      <h1>Сайт или маркетплейс → <span>готовая таблица</span></h1>
-      <div class="sub">Собираю товары, цены, контакты и любые данные с сайтов и маркетплейсов в чистый Excel / Google&nbsp;Sheets.</div>
-    </div>
-    <div class="brand"><span class="lg">📊</span>ДатаПарс</div>
-  </div>
+<div class="stage" id="stage"></div>
+<script>
+const CFG = {
+  tools:{
+    eyebrow:'Парсинг данных', t1:'Сайт или маркетплейс → ', acc:'готовая таблица',
+    sub:'Собираю товары, цены, наличие и рейтинги с сайтов и маркетплейсов в чистый Excel / Google Sheets.',
+    src:{label:'stroymarket.ru', tag:'1 240 товаров', rows:[
+      ['a','Перфоратор Bosch GBH 2-26','9 490 ₽'],['b','Шуруповёрт Makita DF333D','6 290 ₽'],
+      ['c','УШМ DeWALT DWE4257','11 200 ₽'],['d','Дрель-миксер Интерскол','4 150 ₽'],
+      ['e','Лобзик Bosch GST 90 E','7 850 ₽'],['f','Сварочный аппарат Ресанта','6 990 ₽'],
+      ['b','Шлифмашина Metabo SXE 3125','9 100 ₽'],['a','Компрессор FUBAG OL 195','8 400 ₽']]},
+    cols:[{h:'Наименование'},{h:'Цена, ₽',k:'price'},{h:'Наличие',k:'avail'},{h:'Рейтинг',k:'rating'},{h:'Артикул',k:'mono'}],
+    rows:[
+      ['Перфоратор Bosch GBH 2-26 DRE','9 490',{a:'ok',t:'В наличии'},'4.8','BSH-2026'],
+      ['Шуруповёрт Makita DF333DWAE','6 290',{a:'ok',t:'В наличии'},'4.9','MKT-333D'],
+      ['УШМ DeWALT DWE4257','11 200',{a:'ord',t:'Под заказ'},'4.7','DWT-4257'],
+      ['Дрель-миксер Интерскол КМ-60','4 150',{a:'ok',t:'В наличии'},'4.5','ISK-6012'],
+      ['Лобзик Bosch GST 90 E','7 850',{a:'ok',t:'В наличии'},'4.8','BSH-90E'],
+      ['Сварочный аппарат Ресанта САИ-220','6 990',{a:'few',t:'2 шт'},'4.6','RES-220'],
+      ['Шлифмашина Metabo SXE 3125','9 100',{a:'ord',t:'Под заказ'},'4.7','MTB-3125'],
+      ['Компрессор FUBAG OL 195/24','8 400',{a:'ok',t:'В наличии'},'4.4','FBG-2400'],
+      ['Степлер электрический Stanley','3 250',{a:'ok',t:'В наличии'},'4.3','STN-550'],
+      ['Тепловая пушка Ballu BHP-P-5','5 600',{a:'few',t:'5 шт'},'4.5','BLU-P5'],
+      ['Краскопульт Wagner W 590','7 300',{a:'ok',t:'В наличии'},'4.6','WGR-590']],
+    stats:[['📦','1 240','строк собрано','g'],['🗂️','5','колонок данных',''],['📄','.xlsx · .csv','+ Google Sheets',''],['🔄','по графику','обновление цен','']]
+  },
+  prices:{
+    eyebrow:'Мониторинг цен', t1:'Цены конкурентов → ', acc:'выгрузка в таблицу',
+    sub:'Слежу за ценами, скидками и остатками конкурентов на Wildberries и Ozon — данные обновляются по расписанию.',
+    src:{label:'wildberries.ru', tag:'запрос «кофемашина»', rows:[
+      ['d','De\'Longhi Magnifica S','42 990 ₽'],['a','Polaris PACM 2065AC','8 690 ₽'],
+      ['b','Philips EP2231','38 500 ₽'],['e','REDMOND RCM-1517','6 240 ₽'],
+      ['c','Kyvol Coffee Master','29 900 ₽'],['f','Garlyn L60','19 990 ₽'],
+      ['a','Bosch TIS30129RW','44 700 ₽'],['b','Nivona NICR 820','61 300 ₽']]},
+    cols:[{h:'Товар'},{h:'Цена, ₽',k:'price'},{h:'Скидка',k:'center'},{h:'Рейтинг',k:'rating'},{h:'Продавец'},{h:'Отзывов',k:'right'}],
+    rows:[
+      ['De\'Longhi Magnifica S ECAM','42 990','−18%','4.8','DeLonghi Store','3 412'],
+      ['Polaris PACM 2065AC','8 690','−25%','4.6','ТехноМир','1 208'],
+      ['Philips EP2231/40 LatteGo','38 500','−12%','4.9','Philips','5 980'],
+      ['REDMOND RCM-1517','6 240','−30%','4.4','REDMOND','842'],
+      ['Kyvol Coffee Master CM05','29 900','−9%','4.7','Kyvol','276'],
+      ['Garlyn L60','19 990','−21%','4.5','Garlyn','1 933'],
+      ['Bosch TIS30129RW VeroCup','44 700','−7%','4.8','Bosch','2 015'],
+      ['Nivona NICR 820','61 300','−5%','4.9','CofeShop','388'],
+      ['Melitta Caffeo Solo','27 450','−15%','4.6','Melitta','1 144'],
+      ['Scarlett SC-CM33018','5 290','−27%','4.2','Scarlett','3 760']],
+    stats:[['📈','860','товаров отслеживается','g'],['🏷️','6','колонок данных',''],['🛒','WB + Ozon','маркетплейсы',''],['🔄','2× в день','обновление',''] ]
+  },
+  contacts:{
+    eyebrow:'Сбор контактов', t1:'Каталоги и карты → ', acc:'база в Excel',
+    sub:'Собираю компании с сайтов, каталогов и карт: название, телефон, e-mail, сайт, город — для холодных продаж.',
+    src:{label:'2gis.ru · Москва', tag:'стоматологии', rows:[
+      ['b','Стоматология «Денталь»','+7 495 …'],['e','Клиника «Улыбка+»','+7 499 …'],
+      ['a','Центр «ВайтДент»','+7 495 …'],['c','«Стомлайн» на Тверской','+7 495 …'],
+      ['f','«Зубная фея»','+7 499 …'],['d','«ДокторДент»','+7 495 …'],
+      ['b','«Профи-Стом»','+7 495 …'],['a','«Алмаз-Дент»','+7 499 …']]},
+    cols:[{h:'Компания'},{h:'Телефон',k:'mono'},{h:'E-mail',k:'mono'},{h:'Город'},{h:'Сфера'}],
+    rows:[
+      ['Стоматология «Денталь»','+7 495 740-12-08','info@dental-m.ru','Москва','Стоматология'],
+      ['Клиника «Улыбка+»','+7 499 350-44-19','hello@ulybka-plus.ru','Москва','Стоматология'],
+      ['Центр «ВайтДент»','+7 495 120-77-30','reg@whitedent.ru','Москва','Стоматология'],
+      ['«Стомлайн» на Тверской','+7 495 988-01-55','info@stomline.ru','Москва','Стоматология'],
+      ['«Зубная фея»','+7 499 401-26-83','zf@zubfeya.ru','Москва','Детская стом.'],
+      ['«ДокторДент»','+7 495 233-90-14','clinic@doctordent.ru','Москва','Стоматология'],
+      ['«Профи-Стом»','+7 495 600-18-42','mail@profi-stom.ru','Москва','Имплантация'],
+      ['«Алмаз-Дент»','+7 499 705-33-67','info@almazdent.ru','Москва','Ортодонтия'],
+      ['«Дентал Арт Студия»','+7 495 510-22-09','art@dentalstudio.ru','Москва','Эстетич. стом.'],
+      ['«Мегадента» Сокол','+7 499 144-58-71','sokol@megadenta.ru','Москва','Стоматология']],
+    stats:[['🏢','1 500','компаний собрано','g'],['🗂️','5','колонок данных',''],['📞','телефон + e-mail','контакты',''],['🧹','дедупликация','без дублей','']]
+  },
+  realty:{
+    eyebrow:'Парсинг объявлений', t1:'Объявления → ', acc:'таблица для анализа',
+    sub:'Собираю объявления о недвижимости: цена, площадь, комнаты, район, этаж — для аналитики рынка и подбора.',
+    src:{label:'cian.ru · аренда', tag:'1-комн., СПб', rows:[
+      ['c','1-к, Петроградский р-н','38 000 ₽'],['a','1-к, Московский р-н','32 500 ₽'],
+      ['e','Студия, Василеостровский','29 000 ₽'],['b','1-к, Центральный р-н','45 000 ₽'],
+      ['f','1-к, Приморский р-н','30 000 ₽'],['d','Студия, Адмиралтейский','34 500 ₽'],
+      ['a','1-к, Калининский р-н','27 900 ₽'],['b','1-к, Невский р-н','26 500 ₽']]},
+    cols:[{h:'Объект'},{h:'Цена, ₽/мес',k:'price'},{h:'Площадь',k:'right'},{h:'Комнат',k:'center'},{h:'Район'}],
+    rows:[
+      ['1-комн. кв., ул. Большая Пушкарская','38 000','34 м²','1','Петроградский'],
+      ['1-комн. кв., Московский пр.','32 500','36 м²','1','Московский'],
+      ['Студия, Средний пр. В.О.','29 000','26 м²','студия','Василеостровский'],
+      ['1-комн. кв., Невский пр.','45 000','42 м²','1','Центральный'],
+      ['1-комн. кв., Комендантский пр.','30 000','38 м²','1','Приморский'],
+      ['Студия, Садовая ул.','34 500','28 м²','студия','Адмиралтейский'],
+      ['1-комн. кв., пр. Просвещения','27 900','33 м²','1','Калининский'],
+      ['1-комн. кв., ул. Дыбенко','26 500','35 м²','1','Невский'],
+      ['1-комн. кв., Лиговский пр.','41 000','40 м²','1','Центральный'],
+      ['Студия, ул. Савушкина','31 500','27 м²','студия','Приморский']],
+    stats:[['🏠','2 300','объектов собрано','g'],['🗂️','5','колонок данных',''],['🌐','Cian + Avito','источники',''],['🔄','ежедневно','обновление','']]
+  },
+  auto:{
+    eyebrow:'Парсинг авито/дром', t1:'Объявления авто → ', acc:'выгрузка в Excel',
+    sub:'Собираю объявления авто: марка, цена, год, пробег, город — для перекупа и аналитики рынка.',
+    src:{label:'avito.ru · авто', tag:'Toyota, до 1.5 млн', rows:[
+      ['d','Toyota Corolla 2018','1 390 000 ₽'],['a','Toyota Camry 2015','1 480 000 ₽'],
+      ['b','Toyota RAV4 2014','1 450 000 ₽'],['e','Toyota Corolla 2016','1 190 000 ₽'],
+      ['c','Toyota Auris 2013','940 000 ₽'],['f','Toyota Yaris 2017','1 050 000 ₽'],
+      ['a','Toyota Avensis 2012','870 000 ₽'],['b','Toyota C-HR 2018','1 499 000 ₽']]},
+    cols:[{h:'Марка и модель'},{h:'Цена, ₽',k:'price'},{h:'Год',k:'center'},{h:'Пробег',k:'right'},{h:'Город'}],
+    rows:[
+      ['Toyota Corolla 1.6 AT','1 390 000','2018','78 000 км','Москва'],
+      ['Toyota Camry 2.5 AT','1 480 000','2015','142 000 км','Казань'],
+      ['Toyota RAV4 2.0 CVT','1 450 000','2014','165 000 км','Москва'],
+      ['Toyota Corolla 1.6 MT','1 190 000','2016','96 000 км','Самара'],
+      ['Toyota Auris 1.6 CVT','940 000','2013','188 000 км','Воронеж'],
+      ['Toyota Yaris 1.5 AT','1 050 000','2017','64 000 км','СПб'],
+      ['Toyota Avensis 1.8 MT','870 000','2012','205 000 км','Уфа'],
+      ['Toyota C-HR 1.2 CVT','1 499 000','2018','71 000 км','Москва'],
+      ['Toyota Prius 1.8 CVT','1 120 000','2016','119 000 км','СПб'],
+      ['Toyota Highlander 3.5','1 480 000','2011','230 000 км','Краснодар']],
+    stats:[['🚗','940','объявлений собрано','g'],['🗂️','5','колонок данных',''],['🌐','Авито + Дром','источники',''],['🔄','по графику','обновление','']]
+  }
+};
 
-  <div class="flow">
-    <!-- source -->
-    <div class="card source">
-      <div class="ch"><span class="dot"></span>stroymarket.ru<span class="tag">1 240 товаров</span></div>
-      <div class="srows">
-        <div class="srow"><div class="th a"></div><div class="nm">Перфоратор Bosch GBH 2-26</div><div class="pr">9 490 ₽</div></div>
-        <div class="srow"><div class="th b"></div><div class="nm">Шуруповёрт Makita DF333D</div><div class="pr">6 290 ₽</div></div>
-        <div class="srow"><div class="th c"></div><div class="nm">УШМ DeWALT DWE4257</div><div class="pr">11 200 ₽</div></div>
-        <div class="srow"><div class="th d"></div><div class="nm">Дрель-миксер Интерскол КМ-60</div><div class="pr">4 150 ₽</div></div>
-        <div class="srow"><div class="th e"></div><div class="nm">Лобзик Bosch GST 90 E</div><div class="pr">7 850 ₽</div></div>
-        <div class="srow"><div class="th f"></div><div class="nm">Сварочный аппарат Ресанта</div><div class="pr">6 990 ₽</div></div>
-        <div class="srow"><div class="th b"></div><div class="nm">Шлифмашина Metabo SXE 3125</div><div class="pr">9 100 ₽</div></div>
-        <div class="srow"><div class="th a"></div><div class="nm">Компрессор FUBAG OL 195</div><div class="pr">8 400 ₽</div></div>
-      </div>
-    </div>
-
-    <!-- arrow -->
-    <div class="arrow">
-      <div class="pill">⚙️ парсер</div>
-      <div class="line">→</div>
-      <small>автоматически</small>
-    </div>
-
-    <!-- result -->
-    <div class="card result">
-      <div class="ch"><span class="xls">XLS</span>Результат: Excel / Google Sheets<span class="tag">✓ готово к выгрузке</span></div>
-      <table>
-        <thead><tr>
-          <th class="num">#</th><th>Наименование</th><th style="text-align:right;">Цена, ₽</th><th>Наличие</th><th>Рейтинг</th><th>Артикул</th>
-        </tr></thead>
-        <tbody>
-          <tr><td class="num">1</td><td>Перфоратор Bosch GBH 2-26 DRE</td><td class="price">9 490</td><td><span class="av ok"><span class="d"></span>В наличии</span></td><td class="rt">4.8<span>★</span></td><td class="art">BSH-2026</td></tr>
-          <tr><td class="num">2</td><td>Шуруповёрт Makita DF333DWAE</td><td class="price">6 290</td><td><span class="av ok"><span class="d"></span>В наличии</span></td><td class="rt">4.9<span>★</span></td><td class="art">MKT-333D</td></tr>
-          <tr><td class="num">3</td><td>УШМ DeWALT DWE4257</td><td class="price">11 200</td><td><span class="av ord"><span class="d"></span>Под заказ</span></td><td class="rt">4.7<span>★</span></td><td class="art">DWT-4257</td></tr>
-          <tr><td class="num">4</td><td>Дрель-миксер Интерскол КМ-60</td><td class="price">4 150</td><td><span class="av ok"><span class="d"></span>В наличии</span></td><td class="rt">4.5<span>★</span></td><td class="art">ISK-6012</td></tr>
-          <tr><td class="num">5</td><td>Лобзик Bosch GST 90 E</td><td class="price">7 850</td><td><span class="av ok"><span class="d"></span>В наличии</span></td><td class="rt">4.8<span>★</span></td><td class="art">BSH-90E</td></tr>
-          <tr><td class="num">6</td><td>Сварочный аппарат Ресанта САИ-220</td><td class="price">6 990</td><td><span class="av few"><span class="d"></span>2 шт</span></td><td class="rt">4.6<span>★</span></td><td class="art">RES-220</td></tr>
-          <tr><td class="num">7</td><td>Шлифмашина Metabo SXE 3125</td><td class="price">9 100</td><td><span class="av ord"><span class="d"></span>Под заказ</span></td><td class="rt">4.7<span>★</span></td><td class="art">MTB-3125</td></tr>
-          <tr><td class="num">8</td><td>Компрессор FUBAG OL 195/24</td><td class="price">8 400</td><td><span class="av ok"><span class="d"></span>В наличии</span></td><td class="rt">4.4<span>★</span></td><td class="art">FBG-2400</td></tr>
-          <tr><td class="num">9</td><td>Степлер электрический Stanley</td><td class="price">3 250</td><td><span class="av ok"><span class="d"></span>В наличии</span></td><td class="rt">4.3<span>★</span></td><td class="art">STN-550</td></tr>
-          <tr><td class="num">10</td><td>Тепловая пушка Ballu BHP-P-5</td><td class="price">5 600</td><td><span class="av few"><span class="d"></span>5 шт</span></td><td class="rt">4.5<span>★</span></td><td class="art">BLU-P5</td></tr>
-          <tr><td class="num">11</td><td>Краскопульт Wagner W 590</td><td class="price">7 300</td><td><span class="av ok"><span class="d"></span>В наличии</span></td><td class="rt">4.6<span>★</span></td><td class="art">WGR-590</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="stats">
-    <div class="stat"><span class="ico">📦</span><div><div class="v g">1 240</div><div class="l">строк собрано</div></div></div>
-    <div class="stat"><span class="ico">🗂️</span><div><div class="v">6</div><div class="l">колонок данных</div></div></div>
-    <div class="stat"><span class="ico">📄</span><div><div class="v">.xlsx · .csv</div><div class="l">+ Google Sheets</div></div></div>
-    <div class="stat"><span class="ico">🔄</span><div><div class="v">по графику</div><div class="l">обновление цен</div></div></div>
-  </div>
-</div>
+function cell(val,kind){
+  if(kind==='price') return '<td class="price">'+val+'</td>';
+  if(kind==='mono') return '<td class="mono">'+val+'</td>';
+  if(kind==='center') return '<td class="center">'+val+'</td>';
+  if(kind==='right') return '<td class="right">'+val+'</td>';
+  if(kind==='rating') return '<td><span class="rt">'+val+'<span>★</span></span></td>';
+  if(kind==='avail') return '<td><span class="av '+val.a+'"><span class="d"></span>'+val.t+'</span></td>';
+  return '<td>'+val+'</td>';
+}
+function render(id){
+  const c=CFG[id]||CFG.tools;
+  const thead='<tr><th class="num">#</th>'+c.cols.map(col=>{
+    const cls=col.k==='price'||col.k==='right'?' class="r"':(col.k==='center'?' class="c"':'');
+    return '<th'+cls+'>'+col.h+'</th>';
+  }).join('')+'</tr>';
+  const tbody=c.rows.map((row,i)=>'<tr><td class="num">'+(i+1)+'</td>'+
+    row.map((v,j)=>cell(v,c.cols[j].k)).join('')+'</tr>').join('');
+  const srows=c.src.rows.map(r=>'<div class="srow"><div class="th '+r[0]+'"></div><div class="nm">'+r[1]+'</div><div class="pr">'+r[2]+'</div></div>').join('');
+  const stats=c.stats.map(s=>'<div class="stat"><span class="ico">'+s[0]+'</span><div><div class="v '+(s[3]||'')+'">'+s[1]+'</div><div class="l">'+s[2]+'</div></div></div>').join('');
+  document.getElementById('stage').innerHTML=
+   '<div class="top"><div>'+
+     '<div class="eyebrow">'+c.eyebrow+'</div>'+
+     '<h1>'+c.t1+'<span>'+c.acc+'</span></h1>'+
+     '<div class="sub">'+c.sub+'</div>'+
+   '</div><div class="brand"><span class="lg">📊</span>ДатаПарс</div></div>'+
+   '<div class="flow">'+
+     '<div class="card source"><div class="ch"><span class="dot"></span>'+c.src.label+'<span class="tag">'+c.src.tag+'</span></div><div class="srows">'+srows+'</div></div>'+
+     '<div class="arrow"><div class="pill">⚙️ парсер</div><div class="line">→</div><small>автоматически</small></div>'+
+     '<div class="card result"><div class="ch"><span class="xls">XLS</span>Результат: Excel / Google Sheets<span class="tag">✓ готово к выгрузке</span></div><div class="tablewrap"><table><thead>'+thead+'</thead><tbody>'+tbody+'</tbody></table></div></div>'+
+   '</div>'+
+   '<div class="stats">'+stats+'</div>';
+}
+const id=new URLSearchParams(location.search).get('id')||'tools';
+render(id);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>render(id));
+</script>
 </body>
 </html>
