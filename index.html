@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{width:1600px;height:1000px;overflow:hidden;font-family:'Manrope',sans-serif;}
+  .stage{position:relative;width:1600px;height:1000px;color:#16202B;
+    background:radial-gradient(70% 60% at 85% 6%, #E7F3EC 0%, transparent 55%),
+               linear-gradient(165deg,#F5F8FB 0%,#EaeFf4 100%);
+    padding:54px 60px;display:flex;flex-direction:column;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* header */
+  .top{display:flex;align-items:flex-start;justify-content:space-between;}
+  .eyebrow{font-size:16px;letter-spacing:4px;text-transform:uppercase;color:#1E8E5A;font-weight:800;}
+  h1{font-size:50px;font-weight:800;letter-spacing:-1px;margin:10px 0 8px;line-height:1.05;}
+  h1 span{color:#1E8E5A;}
+  .sub{font-size:21px;color:#5A6675;max-width:880px;}
+  .brand{display:flex;align-items:center;gap:13px;font-weight:800;font-size:25px;white-space:nowrap;}
+  .brand .lg{width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,#27B069,#178A52);display:flex;align-items:center;justify-content:center;font-size:25px;}
+
+  /* flow */
+  .flow{flex:1;display:flex;align-items:center;gap:26px;margin-top:38px;}
+  .card{background:#fff;border:1px solid #E3E8EE;border-radius:20px;box-shadow:0 30px 60px -38px rgba(30,50,80,.35);overflow:hidden;display:flex;flex-direction:column;}
+  .card .ch{padding:16px 20px;border-bottom:1px solid #EDF1F5;display:flex;align-items:center;gap:11px;font-weight:700;font-size:16px;}
+  .card .ch .tag{margin-left:auto;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;}
+
+  /* source */
+  .source{width:430px;height:100%;}
+  .source .ch{background:#FBFCFD;color:#2A3744;}
+  .source .ch .dot{width:11px;height:11px;border-radius:50%;background:#27B069;}
+  .source .ch .tag{background:#EEF2F6;color:#64748B;}
+  .srows{padding:10px 12px;overflow:hidden;flex:1;}
+  .srow{display:flex;align-items:center;gap:13px;padding:11px 10px;border-radius:11px;}
+  .srow:nth-child(odd){background:#F7F9FB;}
+  .srow .th{width:46px;height:46px;border-radius:9px;flex:0 0 46px;}
+  .srow .nm{flex:1;font-size:14.5px;color:#33424F;line-height:1.25;}
+  .srow .pr{font-size:14px;font-weight:700;color:#16202B;}
+  .srow .th.a{background:linear-gradient(135deg,#FFD58A,#E89B3C);}
+  .srow .th.b{background:linear-gradient(135deg,#9FD8FF,#3E8FD0);}
+  .srow .th.c{background:linear-gradient(135deg,#C5C9CE,#7C8896);}
+  .srow .th.d{background:linear-gradient(135deg,#FFB0A6,#D9685A);}
+  .srow .th.e{background:linear-gradient(135deg,#B6E7C6,#4FAE75);}
+  .srow .th.f{background:linear-gradient(135deg,#C8B6F0,#7C5BC4);}
+
+  /* arrow */
+  .arrow{display:flex;flex-direction:column;align-items:center;gap:12px;flex:0 0 132px;}
+  .arrow .pill{background:#16202B;color:#fff;font-weight:700;font-size:15px;padding:11px 17px;border-radius:999px;display:flex;align-items:center;gap:9px;white-space:nowrap;box-shadow:0 14px 26px -12px rgba(20,30,45,.6);}
+  .arrow .line{font-size:46px;color:#1E8E5A;line-height:1;}
+  .arrow small{font-size:13px;color:#7C8896;font-weight:600;}
+
+  /* result table */
+  .result{flex:1;height:100%;}
+  .result .ch{background:#EAF6EE;color:#13703F;}
+  .result .ch .xls{width:24px;height:24px;border-radius:6px;background:#1E8E5A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;}
+  .result .ch .tag{background:#fff;color:#1E8E5A;border:1px solid #C7E6D3;}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;}
+  thead th{background:#F4F7FA;color:#56646F;font-weight:700;text-align:left;padding:13px 14px;border-bottom:1.5px solid #DDE4EB;font-size:13px;text-transform:uppercase;letter-spacing:.4px;}
+  thead th.num,tbody td.num{width:42px;text-align:center;color:#9AA6B2;background:#FAFBFC;font-weight:600;}
+  tbody td{padding:12px 14px;border-bottom:1px solid #EDF1F5;color:#28323C;}
+  tbody tr:nth-child(even) td{background:#FBFCFD;}
+  td.price{font-family:'JetBrains Mono',monospace;font-weight:600;color:#16202B;text-align:right;}
+  td.art{font-family:'JetBrains Mono',monospace;color:#6B7884;font-size:13px;}
+  .av{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;}
+  .av .d{width:8px;height:8px;border-radius:50%;}
+  .av.ok{color:#1E8E5A;} .av.ok .d{background:#27B069;}
+  .av.few{color:#C77B16;} .av.few .d{background:#E8A53C;}
+  .av.ord{color:#7C8896;} .av.ord .d{background:#AEB8C2;}
+  .rt{font-weight:700;color:#16202B;} .rt span{color:#E8A53C;}
+
+  /* stats */
+  .stats{display:flex;gap:16px;margin-top:30px;}
+  .stat{background:#fff;border:1px solid #E3E8EE;border-radius:14px;padding:16px 22px;display:flex;align-items:center;gap:14px;}
+  .stat .v{font-size:26px;font-weight:800;}
+  .stat .v.g{color:#1E8E5A;}
+  .stat .l{font-size:14px;color:#64748B;}
+  .stat .ico{font-size:24px;}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="top">
+    <div>
+      <div class="eyebrow">Парсинг данных</div>
+      <h1>Сайт или маркетплейс → <span>готовая таблица</span></h1>
+      <div class="sub">Собираю товары, цены, контакты и любые данные с сайтов и маркетплейсов в чистый Excel / Google&nbsp;Sheets.</div>
+    </div>
+    <div class="brand"><span class="lg">📊</span>ДатаПарс</div>
+  </div>
+
+  <div class="flow">
+    <!-- source -->
+    <div class="card source">
+      <div class="ch"><span class="dot"></span>stroymarket.ru<span class="tag">1 240 товаров</span></div>
+      <div class="srows">
+        <div class="srow"><div class="th a"></div><div class="nm">Перфоратор Bosch GBH 2-26</div><div class="pr">9 490 ₽</div></div>
+        <div class="srow"><div class="th b"></div><div class="nm">Шуруповёрт Makita DF333D</div><div class="pr">6 290 ₽</div></div>
+        <div class="srow"><div class="th c"></div><div class="nm">УШМ DeWALT DWE4257</div><div class="pr">11 200 ₽</div></div>
+        <div class="srow"><div class="th d"></div><div class="nm">Дрель-миксер Интерскол КМ-60</div><div class="pr">4 150 ₽</div></div>
+        <div class="srow"><div class="th e"></div><div class="nm">Лобзик Bosch GST 90 E</div><div class="pr">7 850 ₽</div></div>
+        <div class="srow"><div class="th f"></div><div class="nm">Сварочный аппарат Ресанта</div><div class="pr">6 990 ₽</div></div>
+        <div class="srow"><div class="th b"></div><div class="nm">Шлифмашина Metabo SXE 3125</div><div class="pr">9 100 ₽</div></div>
+        <div class="srow"><div class="th a"></div><div class="nm">Компрессор FUBAG OL 195</div><div class="pr">8 400 ₽</div></div>
+      </div>
+    </div>
+
+    <!-- arrow -->
+    <div class="arrow">
+      <div class="pill">⚙️ парсер</div>
+      <div class="line">→</div>
+      <small>автоматически</small>
+    </div>
+
+    <!-- result -->
+    <div class="card result">
+      <div class="ch"><span class="xls">XLS</span>Результат: Excel / Google Sheets<span class="tag">✓ готово к выгрузке</span></div>
+      <table>
+        <thead><tr>
+          <th class="num">#</th><th>Наименование</th><th style="text-align:right;">Цена, ₽</th><th>Наличие</th><th>Рейтинг</th><th>Артикул</th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>Перфоратор Bosch GBH 2-26 DRE</td><td class="price">9 490</td><td><span class="av ok"><span class="d"></span>В наличии</span></td><td class="rt">4.8<span>★</span></td><td class="art">BSH-2026</td></tr>
+          <tr><td class="num">2</td><td>Шуруповёрт Makita DF333DWAE</td><td class="price">6 290</td><td><span class="av ok"><span class="d"></span>В наличии</span></td><td class="rt">4.9<span>★</span></td><td class="art">MKT-333D</td></tr>
+          <tr><td class="num">3</td><td>УШМ DeWALT DWE4257</td><td class="price">11 200</td><td><span class="av ord"><span class="d"></span>Под заказ</span></td><td class="rt">4.7<span>★</span></td><td class="art">DWT-4257</td></tr>
+          <tr><td class="num">4</td><td>Дрель-миксер Интерскол КМ-60</td><td class="price">4 150</td><td><span class="av ok"><span class="d"></span>В наличии</span></td><td class="rt">4.5<span>★</span></td><td class="art">ISK-6012</td></tr>
+          <tr><td class="num">5</td><td>Лобзик Bosch GST 90 E</td><td class="price">7 850</td><td><span class="av ok"><span class="d"></span>В наличии</span></td><td class="rt">4.8<span>★</span></td><td class="art">BSH-90E</td></tr>
+          <tr><td class="num">6</td><td>Сварочный аппарат Ресанта САИ-220</td><td class="price">6 990</td><td><span class="av few"><span class="d"></span>2 шт</span></td><td class="rt">4.6<span>★</span></td><td class="art">RES-220</td></tr>
+          <tr><td class="num">7</td><td>Шлифмашина Metabo SXE 3125</td><td class="price">9 100</td><td><span class="av ord"><span class="d"></span>Под заказ</span></td><td class="rt">4.7<span>★</span></td><td class="art">MTB-3125</td></tr>
+          <tr><td class="num">8</td><td>Компрессор FUBAG OL 195/24</td><td class="price">8 400</td><td><span class="av ok"><span class="d"></span>В наличии</span></td><td class="rt">4.4<span>★</span></td><td class="art">FBG-2400</td></tr>
+          <tr><td class="num">9</td><td>Степлер электрический Stanley</td><td class="price">3 250</td><td><span class="av ok"><span class="d"></span>В наличии</span></td><td class="rt">4.3<span>★</span></td><td class="art">STN-550</td></tr>
+          <tr><td class="num">10</td><td>Тепловая пушка Ballu BHP-P-5</td><td class="price">5 600</td><td><span class="av few"><span class="d"></span>5 шт</span></td><td class="rt">4.5<span>★</span></td><td class="art">BLU-P5</td></tr>
+          <tr><td class="num">11</td><td>Краскопульт Wagner W 590</td><td class="price">7 300</td><td><span class="av ok"><span class="d"></span>В наличии</span></td><td class="rt">4.6<span>★</span></td><td class="art">WGR-590</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="ico">📦</span><div><div class="v g">1 240</div><div class="l">строк собрано</div></div></div>
+    <div class="stat"><span class="ico">🗂️</span><div><div class="v">6</div><div class="l">колонок данных</div></div></div>
+    <div class="stat"><span class="ico">📄</span><div><div class="v">.xlsx · .csv</div><div class="l">+ Google Sheets</div></div></div>
+    <div class="stat"><span class="ico">🔄</span><div><div class="v">по графику</div><div class="l">обновление цен</div></div></div>
+  </div>
+</div>
+</body>
+</html>
